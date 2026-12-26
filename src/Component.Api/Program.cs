@@ -1,22 +1,25 @@
-namespace Component.Api;
+using Component.Api;
+using Component.Core;
 
-/// <summary>
-/// Entry point for the Component Api host.
-/// </summary>
-internal static class Program
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails();
+builder.Services.AddHealthChecks();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<IGreetingService, GreetingService>();
+
+var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+
+if (app.Environment.IsDevelopment())
 {
-    /// <summary>
-    /// Builds and runs the web host.
-    /// </summary>
-    /// <param name="args">The command-line arguments.</param>
-    public static void Main(string[] args)
-    {
-        var builder = WebApplication.CreateBuilder(args);
-
-        var app = builder.Build();
-
-        app.MapGet("/", () => "Component.Api");
-
-        app.Run();
-    }
+    app.MapOpenApi();
 }
+
+app.MapHealthChecks("/healthz");
+app.MapGreetingEndpoints();
+
+app.Run();

@@ -2,10 +2,10 @@
   "version": 1,
   "isRoot": true,
   "tools": {
-    "dotnet-coverage": {
-      "version": "18.4.1",
+    "dotnet-reportgenerator-globaltool": {
+      "version": "5.6.4",
       "commands": [
-        "dotnet-coverage"
+        "reportgenerator"
       ],
       "rollForward": false
     }
